@@ -509,8 +509,8 @@ public class SymbolsBuilder
     // getArabicAccidental //
     //-----------------//
     /**
-     * Check for the quarter-tone accidental glyphs used by Arabic music fonts in the local
-     * corpus. The note-head proximity check prevents similarly sized non-accidental symbols from
+     * Check for the quarter-tone accidental glyphs used by Arabic music fonts on the test
+     * pages. The note-head proximity check prevents similarly sized non-accidental symbols from
      * being promoted to accidentals.
      *
      * @param glyph candidate glyph
@@ -939,9 +939,9 @@ public class SymbolsBuilder
         final double widthRatio = buffer.getWidth() / interline;
         final double heightRatio = buffer.getHeight() / interline;
 
-        // Do not infer QUARTER_SHARP from bounding-box geometry. In the validated corpus, the
+        // Do not infer QUARTER_SHARP from bounding-box geometry. On the test pages, the
         // candidate raster is the ordinary Western natural sign (two staggered stems), including
-        // the signs that cancel B-flat in "Ah ya Hilu". Automatic promotion made those notes 50
+        // the signs that cancel B-flat in a test piece. Automatic promotion made those notes 50
         // cents sharp. QUARTER_SHARP remains supported by the model, data structures and MusicXML
         // exporter. Separate paths check one-stem topology against the original page, including
         // thick slanted bars independently of classifier votes; this fallback must never promote
@@ -1097,7 +1097,7 @@ public class SymbolsBuilder
                 // can fall between the false (0.023 and less) and true (0.064 and more)
                 // flats measured. There, slash ink right of the stem that the staff lines do
                 // not explain keeps the half-flat. Only for the key's first sign, as for
-                // SLASH_PRESENT: a later plain flat (2alo-tra's A-flat) passed it.
+                // SLASH_PRESENT: a later plain flat (a test page's A-flat) passed it.
                 if ((before == Shape.QUARTER_FLAT) && (candidate == null) && first
                         && (ink.leftShare() > SLASH_GAP_LOW)
                         && hasSlashRightOfStem(glyph.getBuffer())
@@ -1276,10 +1276,10 @@ public class SymbolsBuilder
     //--------------//
     /**
      * Whether the classifier reads the glyph confidently as a rest. A quarter rest is about
-     * as tall and narrow as a half-flat and passes its topology: sekka-tawila's, just left of a
+     * as tall and narrow as a half-flat and passes its topology: a test page's, just left of a
      * C, became a half-flat on that C once half-flats were linked at their bowl. Its rests read
-     * 0.98 and more; la-enta-habibi's real C half-flat, which this must keep, a 32nd rest at 0.32.
-     * A natural passes it too: ahwak's natural on B (bar 22 of the chunk-1 scan), read NATURAL
+     * 0.98 and more; a test page's real C half-flat, which this must keep, a 32nd rest at 0.32.
+     * A natural passes it too: a natural on B on a test scan, read NATURAL
      * at 0.999, played B half-flat, then once linked at the bowl A half-flat.
      *
      * @param evals the classifier's evaluations, best first
@@ -1301,7 +1301,7 @@ public class SymbolsBuilder
      * passes the half-flat topology, and Aho Da Elli Sar's bar 2 rest became a half-flat on the
      * next A (rest votes 0.23 to 0.43, under {@link #REST_CONFIDENCE}). A flat or half-flat
      * always has its bowl in its lower third, a rest's tail never is that wide; a real
-     * half-flat the classifier calls a weak rest (la-enta-habibi's C) keeps its bowl.
+     * half-flat the classifier calls a weak rest (a test page's C) keeps its bowl.
      *
      * @param evals     the classifier's evaluations, best first
      * @param buffer    the glyph raster
@@ -1323,7 +1323,7 @@ public class SymbolsBuilder
         }
 
         // A rest-read glyph must look like an eighth rest: its blob at the top. A thin stroke
-        // with neither blob nor bowl (the "(" of a bracketed flat, jadak-el-ghayth) keeps
+        // with neither blob nor bowl (the "(" of a bracketed flat) keeps
         // the old path, where the half-flat check wins over the weak rest reading.
         return hasUpperBlob(buffer, interline) && !hasLowerBowl(buffer, interline);
     }
@@ -1867,7 +1867,7 @@ public class SymbolsBuilder
 
     /**
      * A key flat's lower enclosed bowl is independent of the mass of its upper slash.
-     * Jawadi's separate stroke can join the next sign and lift the usual mass/area pitch.
+     * A separate stroke can join the next sign and lift the usual mass/area pitch.
      * Require crossed-flat topology and exactly one substantial lower hole; an open or
      * filled bowl supplies no independent evidence and keeps the ordinary pitch heuristic.
      */
@@ -2064,7 +2064,7 @@ public class SymbolsBuilder
     //-------------------------//
     /**
      * Check the two visual features that distinguish the Arabic quarter-flat from the ordinary
-     * flat and sharp glyphs found in the corpus: a closed lower loop and a broad upper diagonal
+     * flat and sharp glyphs found on the test pages: a closed lower loop and a broad upper diagonal
      * stroke. Bounding-box dimensions alone are not sufficient because some ordinary sharp signs
      * use nearly the same dimensions as the quarter-sharp glyph.
      *
@@ -2206,7 +2206,7 @@ public class SymbolsBuilder
      * ink crossing to the stem's left on the grey page (inkBesideStem, SLASH_PRESENT).
      * <p>
      * Looser than isSlashedFlat, which demands the closed bowl and the slash across the stem in
-     * the glyph itself: saalouni-elnas's half-flats, bold and grey on a phone capture of a
+     * the glyph itself: a test page's half-flats, bold and grey on a phone capture of a
      * screen, have neither intact, and cropped to their pitch they keep only stem and slash.
      * A note's flag has that shape too, but nothing left of its stem; the page tells them apart.
      * It is only asked of a sign whose key's first sign read clearly (KeyBuilder.rescueByPitch).
@@ -2248,7 +2248,7 @@ public class SymbolsBuilder
      * The stem is the leftmost run of columns that rise to the glyph's top and run most of its
      * height; a flat's bowl never reaches the top, however thick staff removal and ink spread
      * make it. A plain flat has nothing to the right of its stem up there. A half-flat has its
-     * slash: across chunk-1's key signatures, rendered clean, as a 100 DPI scan and as a phone
+     * slash: across the test pages' key signatures, rendered clean, as a 100 DPI scan and as a phone
      * photo, the slash filled 0.15-0.25 of a half-flat's height in that zone, and ink there
      * reached at most 0.08 of a scanned or photographed flat's. Any threshold from 0.08 to 0.12
      * gave the same result; 0.10 is the middle.
@@ -2297,7 +2297,7 @@ public class SymbolsBuilder
             for (int x = stemRight + margin; x < width; x++) {
                 // A slash is a short stroke. A tall column right of the stem is the side of a
                 // bowl ink has spread up, or another stem merged into the glyph: neither is a
-                // slash. Ignoring them changed nothing on chunk-1's key glyphs; it is there so
+                // slash. Ignoring them changed nothing on the test pages' key glyphs; it is there so
                 // that a merge cannot promote a flat.
                 if (columnInk[x] >= longThreshold) {
                     continue;
@@ -2405,8 +2405,8 @@ public class SymbolsBuilder
      * Whether a glyph is a flat with a stroke through its stem, whatever the classifier called
      * it: one stem, a closed bowl, and a stroke crossing the stem.
      * <p>
-     * A half-flat whose slash reaches far left of the stem, as on a scan of Adel Samuel's
-     * sheets, is read by the classifier as a cut-time or a time-signature digit, never a flat,
+     * A half-flat whose slash reaches far left of the stem, as on some scans,
+     * is read by the classifier as a cut-time or a time-signature digit, never a flat,
      * and a flat key signature keeps only glyphs read as flats: the key signature then lost its
      * first sign, or failed altogether.
      *
@@ -2487,7 +2487,7 @@ public class SymbolsBuilder
      * A half-flat's slash crosses its stem and a flat has nothing left of its stem, so ink there
      * is the slash, wherever along the stem it was drawn. It is measured on the page rather than
      * on the glyph, because a slash that touches a staff line is cut off the glyph by staff
-     * removal: walnba-yagmil's B half-flat, a hand-placed slash low on the stem, was missed on four
+     * removal: a test page's B half-flat, a hand-placed slash low on the stem, was missed on four
      * systems out of eight that way. Staff lines are taken out here, keeping any ink that runs
      * past a line, which is a stroke crossing it.
      *
@@ -2512,7 +2512,7 @@ public class SymbolsBuilder
      * that bowl falls inside the slash window (Tosti's five-flat key: the G flat read as a
      * half-flat on every system). Page ink within two pixels of the previous sign's glyph ink is
      * that sign's. A slash that merely passes under its columns, on rows the sign does not ink,
-     * still counts (set-el-habayeb and ya-shadi-el-alhan lost half-flats to a column mask).
+     * still counts (two test pages lost half-flats to a column mask).
      *
      * @param previous raster of the previous key sign, or null
      * @param previousBox its bounds on the page
@@ -2661,7 +2661,7 @@ public class SymbolsBuilder
      * Settle a key flat by the ink beside its stem.
      * <p>
      * A promotion with no ink left of the stem is withdrawn: every half-flat measured has some,
-     * and 2alo-tra's two false half-flats, JPEG damage at a stem's top, have none. A flat is
+     * and a test page's two false half-flats, JPEG damage at a stem's top, have none. A flat is
      * promoted only as the first sign of its key, where no other sign's bowl can stand beside the
      * stem, and only with no other stem a space to its left, in case the real first sign was
      * missed. Later signs are left as read: a three-flat key packs the E flat's bowl against the
@@ -2698,7 +2698,7 @@ public class SymbolsBuilder
     /**
      * Whether a later key "flat" is really part of a barline that follows the key.
      * <p>
-     * aghnia-3shriin prints B flat and E half-flat, then a repeat sign: the key builder took the
+     * A test page prints B flat and E half-flat, then a repeat sign: the key builder took the
      * thin barline and dots for a third flat, the massive ink beside it made it a half-flat, and
      * every A of the song sounded a quarter tone low. A slash leaves at most a third of a flat's
      * height inked beside the stem (0.32 over every key sign measured); a barline fills it, and
@@ -2782,7 +2782,7 @@ public class SymbolsBuilder
 
     /**
      * Below this share of a flat's height with ink left of its stem, there is no slash. Over the
-     * chunk-1 renders and the real pages checked by eye, half-flats measure 0.064 and more; the
+     * test renders and the real pages checked by eye, half-flats measure 0.064 and more; the
      * false ones, 0.023 and less.
      */
     private static final double SLASH_ABSENT = 0.035;

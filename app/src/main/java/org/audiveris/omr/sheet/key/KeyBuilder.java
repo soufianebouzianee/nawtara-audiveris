@@ -774,10 +774,9 @@ public class KeyBuilder
 
         // A Western flat has no ink before its stem, but an Arabic half-flat's slash crosses
         // the stem and reaches up to a space to its left. At 0.2, every key signature whose
-        // first sign was a half-flat so drawn was refused whole: on scans of Adel Samuel's
-        // sheets, 43% of systems came out with no key at all. At 1.0 the chunk-1 renders and the
-        // real images read no key worse, and those scans find 72% of their quarter tones, not
-        // 61%.
+        // first sign was a half-flat so drawn was refused whole: on some scans, many
+        // systems came out with no key at all. At 1.0 the other test pages read no key worse,
+        // and those scans find more of their quarter tones.
         private final Scale.Fraction maxFlatHeading = new Scale.Fraction(
                 1.0,
                 "Maximum heading length before peak for a flat item");
@@ -2340,7 +2339,7 @@ public class KeyBuilder
          * Crop each slice to the pitch where the best competing clef puts its sign, and
          * read it again, if the key's first sign then reads clearly.
          * <p>
-         * On grey screen captures (saalouni-elnas, 2026-10-07) four staves of five lost their
+         * On grey screen captures four staves of five lost their
          * key: the B flat touched the clef's curl, so its glyph came out 70-82 pixels tall
          * for a 51 pixel flat, and the E half-flat beside it read as nothing. With no sign
          * found the key failed the clef check, and the line played every B and E natural.
@@ -2349,7 +2348,7 @@ public class KeyBuilder
          * The first sign is demanded clearly (rescueMinGrade), and the key is kept only with
          * rescueMinSigns signs: on a keyless page a time signature's top digit, cropped to the
          * key's first pitch, read as a flat at 0.35 to 0.5 and was made a key alone
-         * (hal-sayara-mesh-am-temshi and kan-agmal-yom, chunk-1 renders).
+         * (on two test pages).
          *
          * @param competing the clefs active at the key start
          * @return true when a key was rescued, false when the key should be dropped

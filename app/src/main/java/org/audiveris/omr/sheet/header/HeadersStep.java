@@ -80,7 +80,7 @@ public class HeadersStep
      * <p>
      * On a photo, a curled staff's lines are found from well right of its start, so its header
      * begins past the clef, and a key sign or a note there was read as a bass or C clef
-     * (foq-el-nakhl, hena-esekran): the whole system then played a sixth and an octave off.
+     * (two test pages): the whole system then played a sixth and an octave off.
      * The treble clefs of the page were read at 0.65 to 0.78, those false clefs at 0.41 to 0.61.
      */
     @Override
@@ -114,7 +114,7 @@ public class HeadersStep
             }
 
             // Only towards a treble clef, the clef of this repertoire: a page of treble clefs
-            // (a songbook scan, holdout book "2") had a false bass clef read at 0.6 and more.
+            // (a songbook scan) had a false bass clef read at 0.6 and more.
             if ((reference == null) || (reference.getKind() != ClefKind.TREBLE) || (reference
                     .getGrade() < constants.minReferenceGrade.getValue())) {
                 continue;

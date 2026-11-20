@@ -13,7 +13,7 @@ import static org.junit.Assert.assertTrue;
 /** Tests for keeping a weak rest that looks like the page's confident ones. */
 public class SymbolsStepTest
 {
-    /** in-rah-mennak-ya-ein from a screen: confident eighth rests, 17x33 px at interline 17. */
+    /** A test page from a screen: confident eighth rests, 17x33 px at interline 17. */
     private static final double[] MODELS = {1.0, 1.94, -0.2};
 
     @Test

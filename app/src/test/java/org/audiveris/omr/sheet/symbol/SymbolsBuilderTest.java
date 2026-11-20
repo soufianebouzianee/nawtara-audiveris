@@ -20,7 +20,7 @@ import static org.junit.Assert.assertTrue;
 public class SymbolsBuilderTest
 {
     //--------------------------------------------------------------------------------------------//
-    // Ink beside a key flat's stem, measured on the page (walnba-yagmil, 2alo-tra)                //
+    // Ink beside a key flat's stem, measured on the page (two test pages)                //
     //--------------------------------------------------------------------------------------------//
     private static final int IL = 20;
 
@@ -586,7 +586,7 @@ public class SymbolsBuilderTest
     @Test
     public void aSlashCutOffTheGlyphIsFoundOnThePage ()
     {
-        // walnba-yagmil: the glyph lost the slash to staff removal; the page still has it.
+        // A test page: the glyph lost the slash to staff removal; the page still has it.
         final SymbolsBuilder.StemInk ink = SymbolsBuilder.inkBesideStem(
                 staffPage(true, false), FLAT_BOX, flatGlyph(), IL);
 
@@ -620,7 +620,7 @@ public class SymbolsBuilderTest
     @Test
     public void aPromotionWithNothingBesideTheStemIsWithdrawn ()
     {
-        // 2alo-tra: JPEG damage at a flat's top read as a slash, with no ink left of the stem.
+        // A test page: JPEG damage at a flat's top read as a slash, with no ink left of the stem.
         final SymbolsBuilder.StemInk ink = SymbolsBuilder.inkBesideStem(
                 staffPage(false, false), FLAT_BOX, flatGlyph(), IL);
 
@@ -665,7 +665,7 @@ public class SymbolsBuilderTest
     @Test
     public void aLaterKeySignWithABarlineBesideItIsNoSign ()
     {
-        // aghnia-3shriin: a repeat sign after the key, read as a third flat.
+        // A test page: a repeat sign after the key, read as a third flat.
         final SymbolsBuilder.StemInk barline = new SymbolsBuilder.StemInk(0.6, true);
 
         assertTrue(SymbolsBuilder.isBarlineNotSign(barline, false));
@@ -857,7 +857,7 @@ public class SymbolsBuilderTest
     {
         final ByteProcessor quarterFlat = blank(39, 68);
 
-        // Thick single stem, as measured in the bekram-el-loulou corpus glyphs.
+        // Thick single stem, as measured on test glyphs.
         for (int x = 17; x <= 22; x++) {
             vertical(quarterFlat, x, 0, 67);
         }
@@ -994,7 +994,7 @@ public class SymbolsBuilderTest
     {
         final ByteProcessor quarterFlat = blank(19, 66);
 
-        // Thick stem at the left edge, matching the E half-flat in ah-ya-helw2.
+        // Thick stem at the left edge, matching a test page's E half-flat.
         for (int x = 0; x <= 3; x++) {
             vertical(quarterFlat, x, 0, 65);
         }
@@ -1033,7 +1033,7 @@ public class SymbolsBuilderTest
     }
 
     //--------------------------------------------------------------------------------------------//
-    // A key's later half-flat, cropped to its pitch (saalouni-elnas, a phone capture of a screen) //
+    // A key's later half-flat, cropped to its pitch (a test page, a phone capture of a screen) //
     //--------------------------------------------------------------------------------------------//
     /** Staff 1's E half-flat as the pitch crop leaves it: stem and slash, no bowl. */
     private static final String[] CROPPED_HALF_FLAT = {
@@ -1156,7 +1156,7 @@ public class SymbolsBuilderTest
     @Test
     public void aGlyphReadAsARestIsNoHalfFlat ()
     {
-        // sekka-tawila: a quarter rest left of a C passed the half-flat topology.
+        // A test page: a quarter rest left of a C passed the half-flat topology.
         final org.audiveris.omr.classifier.Evaluation rest = new org.audiveris.omr.classifier.Evaluation(
                 org.audiveris.omr.glyph.Shape.QUARTER_REST, 0.8);
         final org.audiveris.omr.classifier.Evaluation flat = new org.audiveris.omr.classifier.Evaluation(
@@ -1165,10 +1165,10 @@ public class SymbolsBuilderTest
         assertTrue(SymbolsBuilder.isReadAsRest(new org.audiveris.omr.classifier.Evaluation[]{rest, flat}));
         assertFalse(SymbolsBuilder.isReadAsRest(new org.audiveris.omr.classifier.Evaluation[]{flat, rest}));
         assertFalse(SymbolsBuilder.isReadAsRest(new org.audiveris.omr.classifier.Evaluation[0]));
-        // ahwak's natural on B, read NATURAL at 0.999, is no half-flat.
+        // A test page's natural on B, read NATURAL at 0.999, is no half-flat.
         assertTrue(SymbolsBuilder.isReadAsRest(new org.audiveris.omr.classifier.Evaluation[]{
                 new org.audiveris.omr.classifier.Evaluation(org.audiveris.omr.glyph.Shape.NATURAL, 0.999)}));
-        // la-enta-habibi's real C half-flat, read weakly as a 32nd rest, stays a half-flat.
+        // A test page's real C half-flat, read weakly as a 32nd rest, stays a half-flat.
         assertFalse(SymbolsBuilder.isReadAsRest(new org.audiveris.omr.classifier.Evaluation[]{
                 new org.audiveris.omr.classifier.Evaluation(org.audiveris.omr.glyph.Shape.ONE_32ND_REST, 0.32)}));
     }

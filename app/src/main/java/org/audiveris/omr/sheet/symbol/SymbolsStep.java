@@ -163,12 +163,12 @@ public class SymbolsStep
      * <p>
      * A rest has no stem or head to support it, so its grade is the classifier's alone, and
      * under the minimum contextual grade it is dropped at reduction. On a phone capture of a
-     * screen (in-rah-mennak-ya-ein, 2026-10-07) the eighth rests of bars 3 and 9 graded 0.22
+     * screen (a test page, 2026-10-07) the eighth rests of bars 3 and 9 graded 0.22
      * and 0.38 while seven others alike graded 0.56 to 0.77: same 17x33 glyph, same height on
      * the staff. Dropped, bar 3's rhythm was rebuilt around the hole and played wrong with no
      * doubt. One edition draws all its rests alike, so a weak candidate of the same size
      * (within maxRestSizeRatio) at the same pitch (within maxRestPitchGap) as the median of at
-     * least minConfidentRests confident ones is the same sign; saalouni-elnas, from a screen
+     * least minConfidentRests confident ones is the same sign; a test page, from a screen
      * too, has two, at 0.67 and 0.75, and bar 7's at 0.47. On in-rah the weak candidates the
      * rule refuses stood seven or more steps off the rests' line.
      *

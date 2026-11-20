@@ -571,7 +571,7 @@ public class KeyExtractor
      * A fallback can take a neighbour's ink with it: alayk-salat's E half-flat came out 45
      * pixels wide with the B flat's bowl, and read as an F half-flat. A fallback is kept where
      * the key's order puts its slice's sign; a step off, as a slash lifting the glyph's centre
-     * can make it (saalouni-el-nas's E half-flat measures as an F), only if it does not reach a
+     * can make it (an E half-flat can measure as an F), only if it does not reach a
      * quarter interline over the sign before it. Otherwise the slice is left to the hard
      * extraction that follows.
      *

@@ -302,14 +302,14 @@ public class AlterInter
         // Accid ref point is on accid right side and precise y depends on accid shape.
         // A half-flat is a flat with a slash: its note is level with the bowl, three quarters
         // down, like a flat's. Taken at half height, the slash lifting the glyph put the point
-        // above the note, and the link failed on emta-hataref's A half-flats: the half-flat,
+        // above the note, and the link failed on a test page's A half-flats: the half-flat,
         // left abnormal, was removed and the classifier's weak flat played instead.
         Rectangle accidBox = getBounds();
         Point accidPt = linkPoint(shape, accidBox);
         Rectangle luBox = new Rectangle(accidPt.x, accidPt.y - yGapMax, xGapMax, 2 * yGapMax);
 
-        // Half-flats differ by font in where their bowl sits (emta-hataref's three quarters
-        // down, bekram-el-loulou's half way): look from both, and take the note whose pitch
+        // Half-flats differ by font in where their bowl sits (three quarters
+        // down in one font, half way in another): look from both, and take the note whose pitch
         // is the sign's own, or a step from it.
         final boolean halfFlat = (shape == Shape.QUARTER_FLAT) && (getPitch() != null);
 
@@ -340,9 +340,9 @@ public class AlterInter
 
                 if (halfFlat) {
                     // A note at the sign's own pitch; beside a ledger note, whose sign measures
-                    // a step away (la-enta-habibi's C half-flats), one a step off. In the staff
-                    // a step off is refused: on chunk-1 scans it let nine misread signs make
-                    // false quarter tones (ah-ya-helw, saalouni-el-nas) and took no real one.
+                    // a step away (a test page's C half-flats), one a step off. In the staff
+                    // a step off is refused: on test scans it let nine misread signs make
+                    // false quarter tones and took no real one.
                     // The step is the gap compared, so the exact pitch is preferred.
                     if (!(head instanceof HeadInter note)) {
                         continue;

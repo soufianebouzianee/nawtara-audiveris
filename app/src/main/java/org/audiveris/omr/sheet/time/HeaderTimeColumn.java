@@ -103,7 +103,7 @@ public class HeaderTimeColumn
      * clearly as the first one (about 0.95 here). A weak candidate there is most often the
      * key signature's accidental, or a stain across it, classified as a whole time symbol:
      * a single flat read as 6/8 at 0.15-0.42 turned every following bar of a 4/4 piece
-     * to 6/8 (tal-el-sahar).
+     * to 6/8.
      */
     @Override
     protected boolean acceptsGrade (double grade)
